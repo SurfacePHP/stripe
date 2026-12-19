@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.surfacephp.plugins.stripe">
+    <application>
+        <meta-data android:name="com.google.android.gms.wallet.api.enabled" android:value="true"/>
+        <activity android:name="dev.surfacephp.plugins.stripe.CheckoutActivity"
+            android:exported="false" android:theme="@android:style/Theme.Material.Light.NoActionBar"/>
+    </application>
+</manifest>

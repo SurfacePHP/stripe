@@ -1,0 +1,20 @@
+{
+    "name": "surfacephp/stripe",
+    "description": "Stripe PaymentSheet, Google Pay and Apple Pay for SurfacePHP",
+    "license": "MIT",
+    "require": {"php": "^8.4", "surfacephp/surface": ">=0.5.0 <2.0"},
+    "autoload": {"psr-4": {"Surface\\Stripe\\": "src/"}},
+    "extra": {
+        "surfacephp": {
+            "plugin": "stripe",
+            "android": {
+                "class": "dev.surfacephp.plugins.stripe.Stripe",
+                "sources": "android",
+                "permissions": ["android.permission.INTERNET"],
+                "libraries": ["checkout.aar"],
+                "maven": ["com.stripe:paymentsheet:23.26.0"]
+            },
+            "ios": {"frameworks": ["PassKit"]}
+        }
+    }
+}

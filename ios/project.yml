@@ -1,0 +1,21 @@
+name: SurfaceStripe
+packages:
+  Stripe:
+    url: https://github.com/stripe/stripe-ios.git
+    exactVersion: 27.1.0
+targets:
+  SurfaceStripe:
+    type: framework
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources: [Presenter.swift]
+    dependencies:
+      - package: Stripe
+        product: StripePaymentSheet
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.surfacephp.stripe.bridge
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        OTHER_LDFLAGS: "$(inherited) -ObjC"
+    scheme: {}
