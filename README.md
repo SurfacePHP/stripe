@@ -1,12 +1,21 @@
-# SurfacePHP Stripe
+<p align="center">
+  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Stripe" width="100%"></a>
+</p>
 
-Development package for Stripe PaymentSheet in custom Android and iOS builds.
+<p align="center"><strong>Stripe PaymentSheet, Google Pay and Apple Pay for SurfacePHP</strong></p>
+
+<p align="center">
+  <a href="https://packagist.org/packages/surfacephp/stripe"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/stripe?style=flat-square&amp;logo=packagist"></a>
+</p>
+
+<p align="center"><a href="LICENSE">MIT</a> · <a href="https://opencollective.com/surfacephp">Sponsor SurfacePHP</a></p>
+
+Plugin for Stripe PaymentSheet in custom Android and iOS builds.
 Use it for eligible goods and services. Follow each store's billing rules
 for digital products. Surface Go does not include the native SDKs.
 
 ```sh
-composer config repositories.stripe vcs https://github.com/SurfacePHP/stripe.git
-composer require surfacephp/stripe:dev-main
+composer require surfacephp/stripe
 ```
 
 ## Payment flow
