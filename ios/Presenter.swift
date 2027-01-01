@@ -5,6 +5,14 @@ import StripePaymentSheet
 @objc(SurfaceStripePresenter)
 public final class Presenter: NSObject {
     private static var active: PaymentSheet?
+    private static var generation = 0
+
+    // Invalidate the reply without inferring a payment outcome or dismissing
+    // a controller presented by a different part of the application.
+    @objc public static func stopPending() {
+        generation &+= 1
+        active = nil
+    }
 
     @objc(presentFrom:arguments:completion:)
     public static func present(from host: UIViewController, arguments: NSDictionary,
@@ -33,9 +41,12 @@ public final class Presenter: NSObject {
             config.applePay = .init(merchantId: id, merchantCountryCode: country)
         }
         let sheet = PaymentSheet(paymentIntentClientSecret: secret, configuration: config)
+        generation &+= 1
+        let handle = generation
         active = sheet
         sheet.present(from: host) { result in
-            active = nil
+            guard generation == handle else { return }
+            stopPending()
             switch result {
             case .completed: completion("completed", nil)
             case .canceled: completion(nil, "cancelled")

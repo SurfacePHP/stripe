@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="dev.surfacephp.plugins.stripe">
+    <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="33"/>
     <application>
         <meta-data android:name="com.google.android.gms.wallet.api.enabled" android:value="true"/>
         <activity android:name="dev.surfacephp.plugins.stripe.CheckoutActivity"

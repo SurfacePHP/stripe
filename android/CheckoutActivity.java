@@ -12,16 +12,17 @@ public final class CheckoutActivity extends ComponentActivity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        session = Stripe.find(getIntent().getStringExtra("session"));
-        if (session == null) { finish(); return; }
+        session = getIntent() == null ? null : Stripe.find(getIntent().getStringExtra("session"));
+        if (session == null || session.presenter != null) { finish(); return; }
+        session.presenter = this;
         JSONObject args = session.args;
         String key = args.optString("publishableKey");
         try {
             PaymentConfiguration.init(getApplicationContext(), key);
             PaymentSheet sheet = new PaymentSheet.Builder(result -> {
+                if (session.presenter != this) return;
                 session.finish(result instanceof PaymentSheetResult.Completed ? null
                         : result instanceof PaymentSheetResult.Canceled ? "cancelled" : "payment_failed");
-                finish();
             }).build(this);
             if (saved != null) return; // ActivityResultRegistry restores the existing presentation.
             PaymentSheet.Configuration.Builder config =
@@ -33,14 +34,16 @@ public final class CheckoutActivity extends ComponentActivity {
                         args.optString("country")));
             }
             sheet.presentWithPaymentIntent(args.optString("clientSecret"), config.build());
-        } catch (RuntimeException error) {
+        } catch (RuntimeException | LinkageError error) {
             session.finish("presentation_failed");
-            finish();
         }
     }
 
     @Override protected void onDestroy() {
-        if (isFinishing() && session != null) session.finish("status_unknown");
+        if (session != null && session.presenter == this) {
+            session.presenter = null;
+            if (isFinishing()) session.finish("status_unknown");
+        }
         super.onDestroy();
     }
 }

@@ -8,6 +8,7 @@
     "extra": {
         "surfacephp": {
             "plugin": "stripe",
+            "desktopSettings": ["origin", "ca"],
             "android": {
                 "class": "dev.surfacephp.plugins.stripe.Stripe",
                 "sources": "android",
